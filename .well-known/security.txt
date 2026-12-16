@@ -1,0 +1,4 @@
+Contact: mailto:ajmalbuv@gmail.com
+Expires: 2027-12-16T09:13:15.629Z
+Canonical: https://portfolio.ajmalbuv.duckdns.org/.well-known/security.txt
+Preferred-Languages: en
