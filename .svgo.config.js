@@ -3,7 +3,7 @@ export default {
   js2svg: {
     indent: 4,
     pretty: true,
-    eol: 'lf',
+    eol: 'lf'
   },
   plugins: [
     'removeDoctype',
@@ -19,11 +19,11 @@ export default {
     'convertTransform',
     {
       name: 'removeViewBox',
-      active: false,
+      active: false
     },
     {
       name: 'removeDimensions',
-      active: true,
-    },
-  ],
+      active: true
+    }
+  ]
 };

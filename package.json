@@ -5,36 +5,37 @@
   "scripts": {
     "astro": "astro",
     "build": "astro build",
-    "check": "astro check && eslint .",
-    "clean": "node scripts/clean.mjs",
+    "check": "astro check && bun lint",
+    "clean": "bun scripts/clean.mjs",
     "dev": "astro dev",
-    "format": "bun fmt .",
-    "format:check": "bun fmt --check .",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "preview": "astro preview"
+    "format": "bun fmt",
+    "fmt": "bun fmt",
+    "format:check": "bun fmt --check",
+    "lint": "bun lint",
+    "lint:fix": "bun lint --fix",
+    "preview": "astro preview",
+    "typecheck": "astro check"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource-variable/geist": "^5.3.1",
-    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/geist": "^6.0.2",
+    "@fontsource-variable/geist-mono": "^6.0.2",
     "@iconify-json/mdi": "^1.2.3",
+    "@tsparticles/basic": "^4.6.0",
     "@tsparticles/engine": "^4.6.0",
-    "@tsparticles/slim": "^4.6.0",
-    "astro": "7.5.2",
+    "@tsparticles/interaction-external-grab": "^4.6.0",
+    "@tsparticles/interaction-particles-links": "^4.6.0",
+    "@tsparticles/plugin-interactivity": "^4.6.0",
+    "astro": "7.5.8",
     "astro-icon": "^1.2.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro-llms-md": "^3.0.4",
     "astro-robots-txt": "^1.0.0",
-    "eslint": "^10.17.0",
-    "eslint-plugin-astro": "^3.2.3",
     "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.76.0"
+    "typescript": "^6.0.3"
   },
   "trustedDependencies": [
     "@tsparticles/engine"

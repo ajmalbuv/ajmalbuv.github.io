@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import type { APIRoute } from 'astro';
-import sharp, { type OverlayOptions } from 'sharp';
+import createSharp, { type OverlayOptions } from 'sharp';
 
 import { siteData } from '../data/site';
 import { getSite } from '../utils/url';
@@ -31,7 +31,7 @@ export const GET: APIRoute = async ({ site, url }) => {
     path.resolve('src/assets/images/personal/photo.jpeg'),
     fileURLToPath(
       new URL('../assets/images/personal/photo.jpeg', import.meta.url)
-    ),
+    )
   ];
   const photoPath = candidatePaths.find((p) => fs.existsSync(p));
 
@@ -42,7 +42,7 @@ export const GET: APIRoute = async ({ site, url }) => {
       `<svg><circle cx="${avatarSize / 2}" cy="${avatarSize / 2}" r="${avatarSize / 2}" fill="#fff"/></svg>`
     );
 
-    avatarCircleBuffer = await sharp(photoPath)
+    avatarCircleBuffer = await createSharp(photoPath)
       .resize(avatarSize, avatarSize, { fit: 'cover', position: 'top' })
       .composite([{ input: roundedCorners, blend: 'dest-in' }])
       .png()
@@ -143,11 +143,11 @@ export const GET: APIRoute = async ({ site, url }) => {
     composites.push({
       input: avatarCircleBuffer,
       top: 170,
-      left: 830,
+      left: 830
     });
   }
 
-  const pngBuffer = await sharp(Buffer.from(svgBanner))
+  const pngBuffer = await createSharp(Buffer.from(svgBanner))
     .composite(composites)
     .png({ quality: 90 })
     .toBuffer();
@@ -155,7 +155,7 @@ export const GET: APIRoute = async ({ site, url }) => {
   return new Response(pngBuffer, {
     headers: {
       'Content-Type': 'image/png',
-      'Cache-Control': 'public, max-age=86400, must-revalidate',
-    },
+      'Cache-Control': 'public, max-age=86400, must-revalidate'
+    }
   });
 };

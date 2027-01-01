@@ -7,6 +7,6 @@ const dirs = ['dist', '.astro', 'node_modules', 'bun.lock'];
 for (const dir of dirs) {
   rmSync(dir, {
     recursive: true,
-    force: true,
+    force: true
   });
 }

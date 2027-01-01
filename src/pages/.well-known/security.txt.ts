@@ -14,10 +14,10 @@ export const GET: APIRoute = ({ site, url }) => {
     `Contact: mailto:${siteData.personal.contact.email}`,
     `Expires: ${expires.toISOString()}`,
     `Canonical: ${absolute('/.well-known/security.txt', origin)}`,
-    'Preferred-Languages: en',
+    'Preferred-Languages: en'
   ];
 
   return new Response(`${lines.join('\n')}\n`, {
-    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' }
   });
 };

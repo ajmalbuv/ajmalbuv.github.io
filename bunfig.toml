@@ -1,3 +1,63 @@
+[lint]
+typeAware = true
+reportUnusedDisableDirectives = "error"
+ignorePatterns = ["dist/", ".astro/", "node_modules/", "public/", "**/*.d.ts"]
+
+[lint.categories]
+correctness = "error"
+suspicious = "error"
+perf = "error"
+
+[lint.rules]
+"import/no-unassigned-import" = [
+  "error",
+  { allow = [
+    "**/*.css",
+    "**/*.scss",
+    "@fontsource*/**",
+    "@fontsource-variable/**"
+  ] }
+]
+"eqeqeq" = "error"
+"no-console" = ["warn", { allow = ["warn", "error"] }]
+"no-debugger" = "error"
+"no-var" = "error"
+"prefer-const" = "error"
+"typescript/adjacent-overload-signatures" = "error"
+"typescript/array-type" = "error"
+"typescript/ban-tslint-comment" = "error"
+"typescript/class-literal-property-style" = "error"
+"typescript/consistent-generic-constructors" = "error"
+"typescript/consistent-indexed-object-style" = "error"
+"typescript/consistent-type-assertions" = "error"
+"typescript/consistent-type-definitions" = "error"
+"typescript/consistent-type-imports" = [
+  "error",
+  { prefer = "type-imports", fixStyle = "inline-type-imports" }
+]
+"typescript/dot-notation" = "error"
+"typescript/no-deprecated" = "error"
+"typescript/no-empty-function" = "error"
+"typescript/no-explicit-any" = "error"
+"typescript/no-inferrable-types" = "error"
+"typescript/no-non-null-assertion" = "error"
+"typescript/no-require-imports" = "error"
+"typescript/no-unused-vars" = "error"
+"typescript/non-nullable-type-assertion-style" = "error"
+"typescript/prefer-find" = "error"
+"typescript/prefer-for-of" = "error"
+"typescript/prefer-function-type" = "error"
+"typescript/prefer-includes" = "error"
+"typescript/prefer-nullish-coalescing" = "error"
+"typescript/prefer-optional-chain" = "error"
+"typescript/prefer-regexp-exec" = "error"
+"typescript/prefer-string-starts-ends-with" = "error"
+
+[[lint.overrides]]
+files = ["**/*.mjs", "**/*.js"]
+[lint.overrides.rules]
+"typescript/*" = "off"
+
 [fmt]
 printWidth = 80
 tabWidth = 2
@@ -6,14 +66,23 @@ semi = true
 singleQuote = true
 jsxSingleQuote = false
 quoteProps = "as-needed"
-trailingComma = "es5"
+trailingComma = "none"
 arrowParens = "always"
 bracketSameLine = false
 bracketSpacing = true
 singleAttributePerLine = false
 endOfLine = "lf"
 sortImports = true
-ignorePatterns = ["dist/", ".astro/", "node_modules/", "public/", "bun.lock"]
+sortPackageJson = true
+ignorePatterns = [
+  "**/*.gen.ts",
+  "dist/",
+  ".astro/",
+  "node_modules/",
+  "public/",
+  "bun.lock"
+]
 
 [fmt.sortTailwindcss]
 stylesheet = "./src/styles.css"
+# functions = ["clsx", "cva", "cn"]

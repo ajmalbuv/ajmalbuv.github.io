@@ -96,7 +96,7 @@ function inlineCsp() {
         }
 
         if (styleHashes.size > 0) {
-          const list = Array.from(styleHashes).sort().join(' ');
+          const list = Array.from(styleHashes).toSorted().join(' ');
           headers = headers.replace(
             /\bstyle-src\s+'self'(?:\s+'sha256-[^']*')*/,
             `style-src 'self' ${list}`
@@ -104,7 +104,7 @@ function inlineCsp() {
         }
 
         if (scriptHashes.size > 0) {
-          const list = Array.from(scriptHashes).sort().join(' ');
+          const list = Array.from(scriptHashes).toSorted().join(' ');
           headers = headers.replace(
             /\bscript-src\s+'self'(?:\s+'sha256-[^']*')*/,
             `script-src 'self' ${list}`
@@ -112,8 +112,8 @@ function inlineCsp() {
         }
 
         fs.writeFileSync(headersPath, headers, 'utf8');
-      },
-    },
+      }
+    }
   };
 }
 
@@ -121,21 +121,21 @@ export default defineConfig({
   site: process.env.SITE || 'https://ajmalbuv.pages.dev',
   trailingSlash: 'always',
   image: {
-    dangerouslyProcessSVG: true,
+    dangerouslyProcessSVG: true
   },
   env: {
     schema: {
       PUBLIC_GIT_HASH: envField.string({
         context: 'client',
         access: 'public',
-        default: gitHash,
+        default: gitHash
       }),
       PUBLIC_BUILD_TIME: envField.string({
         context: 'client',
         access: 'public',
-        default: buildTime,
-      }),
-    },
+        default: buildTime
+      })
+    }
   },
   integrations: [icon(), sitemap(), robotsTxt(), llms(), inlineCsp()],
   vite: {
@@ -153,16 +153,16 @@ export default defineConfig({
                     return 'tsparticles';
                   }
                   return null;
-                },
-              },
-            ],
-          },
-        },
-      },
-    },
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   build: {
     assets: 'assets',
-    inlineStylesheets: 'auto',
-  },
+    inlineStylesheets: 'auto'
+  }
 });

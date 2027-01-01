@@ -67,7 +67,7 @@ ajmalbuv.github.io/
 │   └── types/
 │       └── index.ts         # TypeScript data contracts & models
 ├── astro.config.mjs         # Astro, Vite, Rollup, & CSP build integration
-├── eslint.config.mjs        # Flat ESLint configuration
+├── bunfig.toml              # Bun linter & formatter configuration
 ├── knip.json                # Dead code & unused dependency detector
 ├── package.json             # Scripts & dependency definitions
 ├── tsconfig.json            # Strictest TypeScript configuration
@@ -109,10 +109,13 @@ Visit `http://localhost:4321` in your browser.
 Run type-checking, linting, and formatting checks:
 
 ```bash
-# Type check Astro & TypeScript, run ESLint
+# Type check Astro & TypeScript, run Bun linter
 bun run check
 
-# Lint files with ESLint
+# Type check Astro & TypeScript only
+bun run typecheck
+
+# Lint files with Bun
 bun run lint
 
 # Auto-fix linting issues
@@ -143,15 +146,15 @@ bun run preview
 
 ## 🛠️ Tech Stack & Tooling
 
-| Layer                  | Technologies                                                                                               |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **Framework**          | [Astro v7](https://astro.build/) (Static Site Generation / Islands)                                        |
-| **Styling**            | [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite`)                                          |
-| **Language**           | [TypeScript](https://www.typescriptlang.org/) (`strictest` profile)                                        |
-| **Icons**              | [astro-icon](https://github.com/natemoo-re/astro-icon) (`@iconify-json/mdi`)                               |
-| **Interactive Canvas** | [tsParticles Slim](https://particles.js.org/) (Lazy loaded via `requestIdleCallback`)                      |
-| **Typography**         | [Geist Variable](https://vercel.com/font) & [Geist Mono](https://vercel.com/font)                          |
-| **Quality & Linting**  | [ESLint v9+](https://eslint.org/), [Bun formatter](https://bun.com/docs/format), [Knip](https://knip.dev/) |
+| Layer                  | Technologies                                                                             |
+| ---------------------- | ---------------------------------------------------------------------------------------- |
+| **Framework**          | [Astro v7](https://astro.build/) (Static Site Generation / Islands)                      |
+| **Styling**            | [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite`)                        |
+| **Language**           | [TypeScript](https://www.typescriptlang.org/) (`strictest` profile)                      |
+| **Icons**              | [astro-icon](https://github.com/natemoo-re/astro-icon) (`@iconify-json/mdi`)             |
+| **Interactive Canvas** | [tsParticles Slim](https://particles.js.org/) (Lazy loaded via `requestIdleCallback`)    |
+| **Typography**         | [Geist Variable](https://vercel.com/font) & [Geist Mono](https://vercel.com/font)        |
+| **Quality & Linting**  | Astro Check, [Bun](https://bun.com/docs/lint) (`lint`, `fmt`), [Knip](https://knip.dev/) |
 
 ---
 
