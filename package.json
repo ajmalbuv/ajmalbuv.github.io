@@ -35,7 +35,7 @@
     "astro-llms-md": "^3.0.4",
     "astro-robots-txt": "^1.0.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   },
   "trustedDependencies": [
     "@tsparticles/engine"
